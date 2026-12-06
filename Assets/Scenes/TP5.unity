@@ -2042,8 +2042,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 104bed52ac497ca4f9b3be87a2450830, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  distance: 2
+  distance: 1.5
   numberOfRays: 90
+  ratioMin: 0.05
+  useMock: 0
 --- !u!1 &1702861390
 GameObject:
   m_ObjectHideFlags: 0
