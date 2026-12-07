@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 00c6170594fcfab498422324559d1e12
+timeCreated: 1512497133
+licenseType: Store
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 106587
+  packageName: Leather Sofa (3 variations)
+  packageVersion: 1.0
+  assetPath: Assets/Leather Sofa/Materials/ls2_material.mat
+  uploadId: 216549

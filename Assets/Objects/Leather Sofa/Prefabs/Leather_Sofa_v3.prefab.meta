@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: dd92001cf3eefe54d8a408ec3984acaf
+timeCreated: 1512498117
+licenseType: Store
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 106587
+  packageName: Leather Sofa (3 variations)
+  packageVersion: 1.0
+  assetPath: Assets/Leather Sofa/Prefabs/Leather_Sofa_v3.prefab
+  uploadId: 216549
