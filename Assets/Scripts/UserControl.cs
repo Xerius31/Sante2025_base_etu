@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
+using static UnityEditor.Progress;
 
 public class UserControl : MonoBehaviour
 {
@@ -29,12 +31,17 @@ public class UserControl : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         Debug.Log("HITTTTT !!!!!!!");
+
+
+        var collision_point = collision.contacts[0].point;
+
         writer.record(new List<string>()
             {
-                Time.time.ToString(),
-                transform.position.x.ToString(),
-                transform.position.y.ToString(),
-                transform.position.z.ToString(),
+
+            Time.time.ToString(),
+                collision_point.x.ToString(),
+                collision_point.y.ToString(),
+                collision_point.z.ToString(),
                 collision.gameObject.name
             });
     }

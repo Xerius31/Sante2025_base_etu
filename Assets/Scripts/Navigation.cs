@@ -19,12 +19,15 @@ public class Navigation : MonoBehaviour
 
     void OnDrawGizmos()
     {
-        Gizmos.color = Color.red;
-        Gizmos.DrawLine(waypoints[actualPoint].transform.position, transform.position);
-        Gizmos.color = Color.yellow;
-        for (int i = 0; i < waypoints.Count - 1; i++)
+        if (actualPoint <= waypoints.Count)
         {
-            Gizmos.DrawLine(waypoints[i].transform.position, waypoints[i + 1].transform.position);
+            Gizmos.color = Color.red;
+            Gizmos.DrawLine(waypoints[actualPoint].transform.position, transform.position);
+            Gizmos.color = Color.yellow;
+            for (int i = 0; i < waypoints.Count - 1; i++)
+            {
+                Gizmos.DrawLine(waypoints[i].transform.position, waypoints[i + 1].transform.position);
+            }
         }
     }
 
