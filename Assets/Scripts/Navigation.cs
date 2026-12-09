@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Navigation : MonoBehaviour
 {
@@ -8,10 +9,12 @@ public class Navigation : MonoBehaviour
     public int actualPoint = 0;
     public Material passedTexture;
 
+    public GameObject textbox;
+
     // Start is called before the first frame update
     void Start()
     {
-
+        textbox.gameObject.SetActive(false);
     }
 
     void OnDrawGizmos()
@@ -37,7 +40,15 @@ public class Navigation : MonoBehaviour
         {
             waypoints[actualPoint].GetComponent<MeshRenderer>().material = passedTexture;
             Debug.Log("Checkpoint Passed");
+            textbox.SetActive(true);
+            Invoke("HideText", 4);
+
             actualPoint++;
         }
+    }
+
+    void HideText()
+    {
+        textbox.SetActive(false);
     }
 }
