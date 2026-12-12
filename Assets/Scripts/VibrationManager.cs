@@ -141,6 +141,10 @@ public class VibrationManager
             // Continuous vibration duration.
             await Task.Delay(duration * 3);
 
+            if (driver == null)
+            {
+                return;
+            }
             // Stop vibration.
             driver.SetMessage(getDefaultMessage());
 

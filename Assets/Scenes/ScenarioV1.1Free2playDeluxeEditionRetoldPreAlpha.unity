@@ -687,7 +687,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &413193237
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2962,8 +2962,8 @@ MonoBehaviour:
   distance: 1.5
   numberOfRays: 90
   ratioMin: 0.3
-  max_intensity: 140
-  useMock: 1
+  max_intensity: 100
+  useMock: 0
   duration: 200
   seuil_min: 20
   seuil_critique: 80

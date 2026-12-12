@@ -2,6 +2,7 @@
 using UnityEngine;
 using System.Globalization;
 
+[ExecuteAlways]
 public class CSVPositionViewer : MonoBehaviour
 {
     public TextAsset csvFile;
@@ -9,19 +10,43 @@ public class CSVPositionViewer : MonoBehaviour
     public float sphereRadius = 0.05f;
     public Color sphereColor = Color.red;
 
+    private GameObject container;
+
+    void OnEnable()
+    {
+        LoadPositions();
+    }
+
+    void OnValidate()
+    {
+        LoadPositions();
+    }
+
     void Start()
     {
-        Debug.Log("Start Viewing Position");
         LoadPositions();
     }
 
     void LoadPositions()
     {
         if (csvFile == null)
-        {
-            Debug.LogError("Aucun fichier CSV assigné !");
             return;
+
+        // Supprimer les anciennes sphères
+        Transform oldContainer = transform.Find("CSV_Positions");
+
+        if (oldContainer != null)
+        {
+            if (Application.isPlaying)
+                Destroy(oldContainer.gameObject);
+            else
+                DestroyImmediate(oldContainer.gameObject);
         }
+
+        // Créer un conteneur
+        container = new GameObject("CSV_Positions");
+        container.transform.SetParent(transform);
+        container.transform.localPosition = Vector3.zero;
 
         string[] lines = csvFile.text.Split('\n');
 
@@ -37,38 +62,43 @@ public class CSVPositionViewer : MonoBehaviour
             string[] values = line.Split(';');
 
             if (values.Length < 4)
-            {
-                Debug.LogWarning("Format invalide : " + line);
                 continue;
-            }
 
             float x, y, z;
 
             bool validX = float.TryParse(values[1],
-                NumberStyles.Float, CultureInfo.GetCultureInfo("fr-FR"), out x);
+                NumberStyles.Float,
+                CultureInfo.GetCultureInfo("fr-FR"), out x);
 
             bool validY = float.TryParse(values[2],
-                NumberStyles.Float, CultureInfo.GetCultureInfo("fr-FR"), out y);
+                NumberStyles.Float,
+                CultureInfo.GetCultureInfo("fr-FR"), out y);
 
             bool validZ = float.TryParse(values[3],
-                NumberStyles.Float, CultureInfo.GetCultureInfo("fr-FR"), out z);
+                NumberStyles.Float,
+                CultureInfo.GetCultureInfo("fr-FR"), out z);
 
             if (!validX || !validY || !validZ)
-            {
-                Debug.LogWarning("Ligne CSV invalide : " + line);
                 continue;
-            }
 
-            Vector3 position = new Vector3(x, y, z);
+            GameObject sphere = GameObject.CreatePrimitive(
+                PrimitiveType.Sphere);
 
-            GameObject sphere = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            Destroy(sphere.GetComponent<SphereCollider>());
+            if (Application.isPlaying)
+                Destroy(sphere.GetComponent<SphereCollider>());
+            else
+                DestroyImmediate(sphere.GetComponent<SphereCollider>());
 
-            sphere.transform.position = position;
-            sphere.transform.localScale = Vector3.one * sphereRadius * 2;
+            sphere.transform.position = new Vector3(x, y, z);
+            sphere.transform.localScale =
+                Vector3.one * sphereRadius * 2;
 
-            sphere.GetComponent<Renderer>().material.color = sphereColor;
+            sphere.GetComponent<Renderer>().sharedMaterial.color =
+                sphereColor;
+
             sphere.name = "Position_" + count;
+
+            sphere.transform.SetParent(container.transform);
 
             count++;
         }
