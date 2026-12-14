@@ -9,8 +9,26 @@ Une fois la scène lancée, deux fichiers csv sont créés dans le dossier `Reso
 
 Le `GameObject` `CSVPositionViewer.cs` permet de prendre un fichier CSV en paramètre et créer des sphères dans la scène aux positions enregistrées dans le CSV. 
 
-
 ## Utilisation de l'IA
 
-Seul le fichier `CSVPositionViewer.cs` a été généré par IA. La partie générée est celle permettant de créer les sphère dans la scène unity.
+**Modèle Utilisé** : Ragarenn : Gemma4-31b (serveur ilaas).  
+Le fichier `CSVPositionViewer.cs` a été généré par IA. Nous avons trouvé ca acceptable car cela ne faisait pas partie de la simulation, mais nous permettait d'analyser les résultats (fichiers csv) plus facilement.
+Une partie du fichier `Script/raycasting.cs` a été généré/corrigé (la version initiale ne marchait pas : l'alternance ne se faisait pas) : 
+```cs
+// Only restart if an obstacle is still detected.
+bool obstacleDetected = false;
 
+foreach (int intensity in currentIntensities)
+{
+    if (intensity > seuil_min)
+    {
+        obstacleDetected = true;
+        break;
+    }
+}
+
+if (obstacleDetected)
+    PlayNextVibration();
+else
+    last_direction = null;
+```
